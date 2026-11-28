@@ -94,4 +94,4 @@ services:
       UNIVERSITY_URL: http://university:8000
     volumes:
       - ./allure-results:/allure-results
-    command: ["pytest", "-v", "--alluredir=/allure-results"]
+    command: [ "pytest", "-v", "--alluredir=/allure-results"]

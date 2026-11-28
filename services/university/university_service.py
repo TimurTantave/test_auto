@@ -1,3 +1,5 @@
+import os
+
 from services.general.base_service import BaseService
 from services.university.helpers.group_helper import GroupHelper
 from services.university.helpers.student_helper import StudentHelper
@@ -9,7 +11,7 @@ from services.university.models.student_response import StudentResponse
 from services.university.models.teacher_request import TeacherRequest
 from services.university.models.teacher_response import TeacherResponse
 from utils.session_utils import ApiUtils
-import os
+
 
 class UniversityService(BaseService):
     UNIVERSITY_URL = os.getenv("UNIVERSITY_URL", "http://127.0.0.1:8001")
