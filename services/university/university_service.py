@@ -9,10 +9,10 @@ from services.university.models.student_response import StudentResponse
 from services.university.models.teacher_request import TeacherRequest
 from services.university.models.teacher_response import TeacherResponse
 from utils.session_utils import ApiUtils
-
+import os
 
 class UniversityService(BaseService):
-    UNIVERSITY_URL = "http://127.0.0.1:8001"
+    UNIVERSITY_URL = os.getenv("UNIVERSITY_URL", "http://127.0.0.1:8001")
 
     def __init__(self, api_utils: ApiUtils):
         super().__init__(api_utils)
