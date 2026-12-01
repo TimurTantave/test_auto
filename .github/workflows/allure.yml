@@ -32,6 +32,8 @@ jobs:
           rm -rf allure-results
           mkdir allure-results
           docker compose up --build --abort-on-container-exit --exit-code-from tests
+          echo "Checking results after Docker..."
+          ls -la allure-results
 
       - name: Generate Allure Report
         if: always()
