@@ -24,6 +24,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Create .env file
+        run: |
+          echo "POSTGRES_USER=postgres" >> .env
+          echo "POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}" >> .env
+          echo "POSTGRES_DB_AUTH=auth" >> .env
+          echo "POSTGRES_DB_UNIVERSITY=university" >> .env
+          echo "AUTH_SERVICE_INTERNAL_URL=http://auth:8000" >> .env
+          echo "AUTH_SERVICE_API_URL=http://127.0.0.1:8000" >> .env
+          echo "UNIVERSITY_SERVICE_INTERNAL_URL=http://university:8000" >> .env
+          echo "UNIVERSITY_SERVICE_API_URL=http://127.0.0.1:8001" >> .env
+
       - name: Install Allure CLI
         run: npm install -g allure-commandline
 
