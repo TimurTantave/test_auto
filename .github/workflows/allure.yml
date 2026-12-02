@@ -1,16 +1,19 @@
 name: API Tests and Allure Report
 
 on:
+  # Каждый новый коммит в PR запускает проверки один раз.
   pull_request:
+    types: [opened, synchronize, reopened]
+
+  # Публикуем общий GitHub Pages только после push в основную ветку.
   push:
     branches:
-      - "**"
+      - master
+
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   lint:
@@ -63,10 +66,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: allure-results
+          name: allure-results-${{ github.run_id }}-${{ github.run_attempt }}
           path: allure-results/
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 14
 
       - name: Stop Docker Compose
         if: always()
@@ -81,7 +84,7 @@ jobs:
       - name: Download Allure results
         uses: actions/download-artifact@v4
         with:
-          name: allure-results
+          name: allure-results-${{ github.run_id }}-${{ github.run_attempt }}
           path: allure-results
 
       - name: Setup Java
@@ -105,7 +108,19 @@ jobs:
             exit 1
           fi
 
+      # Отдельный артефакт доступен для каждого запуска, в том числе PR.
+      - name: Upload downloadable Allure HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: allure-report/
+          if-no-files-found: warn
+          retention-days: 14
+
+      # Pages artifact нужен только для публикации основной ветки.
       - name: Upload Pages artifact
+        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v3
         with:
           path: allure-report
@@ -117,6 +132,10 @@ jobs:
     concurrency:
       group: github-pages
       cancel-in-progress: false
+
+    permissions:
+      pages: write
+      id-token: write
 
     environment:
       name: github-pages
