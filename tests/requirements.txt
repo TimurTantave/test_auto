@@ -1,0 +1,7 @@
+pytest
+Faker
+requests
+curlify
+pydantic
+pydantic[email]
+allure-pytest
